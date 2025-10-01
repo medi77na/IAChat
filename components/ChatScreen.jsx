@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useEffect } from "react"
+import MessageContent from "./MessageContent"
 
 const ChatScreen = ({
   messages,
@@ -31,6 +32,9 @@ const ChatScreen = ({
     "Crea un quiz de historia de Antioquia",
     "Dame un reto de ortografía",
   ]
+
+  // Verificar si es un chat nuevo (solo mensaje inicial del bot)
+  const isNewChat = messages.length <= 1
 
   return (
     <div className="flex flex-col h-screen bg-gray-50">
@@ -90,11 +94,14 @@ const ChatScreen = ({
               className={`max-w-[80%] px-4 py-3 rounded-2xl ${
                 message.type === "user"
                   ? "bg-emerald-500 text-white rounded-br-sm"
-                  : "bg-gray-100 text-gray-800 rounded-bl-sm"
+                  : "bg-white text-gray-800 rounded-bl-sm shadow-sm border border-gray-100"
               } animate-slideUp`}
             >
-              <p className="text-sm whitespace-pre-wrap">{message.text}</p>
-              <p className={`text-xs mt-1 ${message.type === "user" ? "text-emerald-100" : "text-gray-400"}`}>
+              <MessageContent 
+                content={message.text} 
+                isUser={message.type === "user"}
+              />
+              <p className={`text-xs mt-2 ${message.type === "user" ? "text-emerald-100" : "text-gray-400"}`}>
                 {message.timestamp}
               </p>
             </div>
@@ -103,7 +110,7 @@ const ChatScreen = ({
 
         {isTyping && (
           <div className="flex justify-start mb-4">
-            <div className="bg-gray-100 px-4 py-3 rounded-2xl rounded-bl-sm">
+            <div className="bg-white shadow-sm border border-gray-100 px-4 py-3 rounded-2xl rounded-bl-sm">
               <div className="flex gap-1">
                 <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
                 <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-100"></span>
@@ -116,70 +123,74 @@ const ChatScreen = ({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Educational Categories Section */}
-      <div className="px-4 pb-2">
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-          {/* Explicar Card */}
-          <div
-            className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
-            onClick={() => setSelectedCategory("explicar")}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">📝</span>
-              <h3 className="font-semibold">Explicar</h3>
-            </div>
-            <p className="text-sm text-gray-600 mb-2">Explícame la fotosíntesis con un ejemplo fácil.</p>
-            <p className="text-xs text-gray-500 mb-3">
-              ¿Qué es la energía renovable? Explícalo como si tuviera 10 años.
-            </p>
-            <button className="text-emerald-600 text-sm font-medium">Seleccionar</button>
-          </div>
-
-          {/* Practicar Card */}
-          <div
-            className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
-            onClick={() => setSelectedCategory("practicar")}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">✏️</span>
-              <h3 className="font-semibold">Practicar</h3>
-            </div>
-            <p className="text-sm text-gray-600">Hazme un ejercicio sobre fracciones</p>
-            <p className="text-sm text-gray-600 mt-1">Crea un quiz de historia de Antioquia</p>
-            <p className="text-sm text-gray-600 mt-1">Dame un reto de ortografía</p>
-          </div>
-
-          {/* Traducir Card */}
-          <div
-            className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
-            onClick={() => setSelectedCategory("traducir")}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">🌐</span>
-              <h3 className="font-semibold">Traducir</h3>
-            </div>
-            <p className="text-sm text-gray-600 mb-3">¿Cómo se dice "Buenos días" en inglés?</p>
-            <div className="bg-gray-50 rounded-lg p-2">
-              <p className="text-xs text-gray-500">Traduce este párrafo sobre la fotosíntesis al inglés.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Suggestions */}
-      <div className="px-4 pb-2">
-        <div className="flex gap-2 overflow-x-auto scrollbar-hide">
-          {suggestions.map((suggestion, index) => (
-            <button
-              key={index}
-              onClick={() => handleSuggestionClick(suggestion)}
-              className="whitespace-nowrap px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-700 hover:bg-gray-50 hover:border-emerald-500 hover:text-emerald-600 transition-all"
+      {/* Educational Categories Section - Solo mostrar en chat nuevo */}
+      {isNewChat && (
+        <div className="px-4 pb-2">
+          <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+            {/* Explicar Card */}
+            <div
+              className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
+              onClick={() => setSelectedCategory("explicar")}
             >
-              {suggestion}
-            </button>
-          ))}
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">📝</span>
+                <h3 className="font-semibold">Explicar</h3>
+              </div>
+              <p className="text-sm text-gray-600 mb-2">Explícame la fotosíntesis con un ejemplo fácil.</p>
+              <p className="text-xs text-gray-500 mb-3">
+                ¿Qué es la energía renovable? Explícalo como si tuviera 10 años.
+              </p>
+              <button className="text-emerald-600 text-sm font-medium">Seleccionar</button>
+            </div>
+
+            {/* Practicar Card */}
+            <div
+              className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
+              onClick={() => setSelectedCategory("practicar")}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">✏️</span>
+                <h3 className="font-semibold">Practicar</h3>
+              </div>
+              <p className="text-sm text-gray-600">Hazme un ejercicio sobre fracciones</p>
+              <p className="text-sm text-gray-600 mt-1">Crea un quiz de historia de Antioquia</p>
+              <p className="text-sm text-gray-600 mt-1">Dame un reto de ortografía</p>
+            </div>
+
+            {/* Traducir Card */}
+            <div
+              className="min-w-[280px] bg-white border border-gray-200 rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all"
+              onClick={() => setSelectedCategory("traducir")}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-2xl">🌐</span>
+                <h3 className="font-semibold">Traducir</h3>
+              </div>
+              <p className="text-sm text-gray-600 mb-3">¿Cómo se dice "Buenos días" en inglés?</p>
+              <div className="bg-gray-50 rounded-lg p-2">
+                <p className="text-xs text-gray-500">Traduce este párrafo sobre la fotosíntesis al inglés.</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Quick Suggestions - Solo mostrar en chat nuevo */}
+      {isNewChat && (
+        <div className="px-4 pb-2">
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+            {suggestions.map((suggestion, index) => (
+              <button
+                key={index}
+                onClick={() => handleSuggestionClick(suggestion)}
+                className="whitespace-nowrap px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-700 hover:bg-gray-50 hover:border-emerald-500 hover:text-emerald-600 transition-all"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Input Area */}
       <div className="bg-white border-t border-gray-200 p-4">

@@ -10,7 +10,19 @@ const App = () => {
   // Estados principales
   const [currentScreen, setCurrentScreen] = useState("loading")
   const [messages, setMessages] = useState([
-    { id: 1, type: "bot", text: "¡Hola! Soy TutorIA, tu asistente educativo personalizado. ¿En qué puedo ayudarte hoy? 📚", timestamp: "17:28" },
+    { 
+      id: 1, 
+      type: "bot", 
+      text: `¡Hola! 👋 Soy **TutorIA**, tu asistente educativo personalizado.
+
+Puedo ayudarte con:
+• **Explicaciones claras** de cualquier tema 📝
+• **Ejercicios prácticos** para reforzar tu aprendizaje ✏️
+• **Traducciones** y aprendizaje de idiomas 🌍
+
+¿Qué te gustaría aprender hoy? 🌟`, 
+      timestamp: new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) 
+    },
   ])
   const [inputValue, setInputValue] = useState("")
   const [isRecording, setIsRecording] = useState(false)
@@ -279,7 +291,14 @@ const App = () => {
       { 
         id: 1, 
         type: "bot", 
-        text: "¡Conversación reiniciada! ¿En qué puedo ayudarte ahora? 🔄", 
+        text: `✨ **¡Nueva conversación iniciada!**
+
+Estoy listo para ayudarte con:
+1. **Explicaciones** detalladas y pedagógicas
+2. **Ejercicios** personalizados a tu nivel
+3. **Traducciones** con contexto cultural
+
+¿Qué tema te gustaría explorar? 🚀`, 
         timestamp: new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
       }
     ])
@@ -317,6 +336,10 @@ const App = () => {
           {errorMessage}
         </div>
       )}
+
+      console.log("Renderizando ChatScreen con mensajes:", messages)
+      
+
       
       <ChatScreen
         messages={messages}

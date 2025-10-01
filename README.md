@@ -131,6 +131,64 @@ La aplicación implementa un sistema robusto de manejo de errores:
 3. **Indicadores visuales**: Barras de estado y mensajes de error claros
 4. **Persistencia del contexto**: El historial se mantiene incluso si falla una petición
 
+## 📝 Renderizado Avanzado de Markdown
+
+### Características del Sistema de Renderizado
+
+La aplicación incluye un sistema completo de renderizado de Markdown que transforma las respuestas de la IA en contenido rico y formateado:
+
+- **Formato de Texto**: Negritas, cursivas, tachado
+- **Encabezados**: Múltiples niveles con estilos apropiados
+- **Listas**: Numeradas y con viñetas, incluyendo listas anidadas
+- **Código**: Bloques de código con resaltado de sintaxis y código inline
+- **Tablas**: Tablas formateadas con encabezados y bordes
+- **Enlaces**: Enlaces clickeables que abren en nueva pestaña
+- **Blockquotes**: Citas con estilo especial
+- **Imágenes**: Soporte para mostrar imágenes con bordes redondeados
+- **Separadores**: Líneas horizontales para separar secciones
+- **Ecuaciones**: Soporte para notación matemática
+
+### Instalación de Dependencias de Markdown
+
+Si necesitas reinstalar las dependencias de markdown:
+
+**Windows:**
+```bash
+# Ejecuta el script de instalación
+.\install-markdown.bat
+
+# O instala manualmente
+pnpm add react-markdown remark-gfm remark-math rehype-highlight rehype-raw
+pnpm add -D @tailwindcss/typography
+```
+
+**Linux/Mac:**
+```bash
+# Ejecuta el script de instalación
+chmod +x install-markdown.sh
+./install-markdown.sh
+
+# O instala manualmente
+pnpm add react-markdown remark-gfm remark-math rehype-highlight rehype-raw
+pnpm add -D @tailwindcss/typography
+```
+
+### Personalización del Renderizado
+
+Para modificar cómo se renderizan los elementos de Markdown:
+
+1. **Componente de Renderizado**: `components/MessageContent.tsx`
+   - Define cómo se renderiza cada elemento de Markdown
+   - Personaliza estilos y comportamientos
+
+2. **Estilos Globales**: `app/globals.css`
+   - Contiene clases CSS para el contenido Markdown
+   - Estilos para código, tablas, listas, etc.
+
+3. **Prompts del Sistema**: `lib/openrouter-service.ts`
+   - Define cómo la IA debe formatear sus respuestas
+   - Instrucciones específicas para cada categoría educativa
+
 ## 🎯 Características Principales
 
 ### ✨ Funcionalidades Implementadas

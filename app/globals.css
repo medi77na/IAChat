@@ -103,6 +103,91 @@
   display: none;
 }
 
+/* Estilos para el contenido Markdown */
+.markdown-content {
+  word-wrap: break-word;
+  line-height: 1.6;
+}
+
+.markdown-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-content > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Mejoras para listas en markdown */
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 0;
+}
+
+.markdown-content ul ul,
+.markdown-content ol ol,
+.markdown-content ul ol,
+.markdown-content ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  margin-left: 1rem;
+}
+
+/* Estilos para código */
+.markdown-content pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.markdown-content code {
+  font-size: 0.875em;
+}
+
+/* Estilos para tablas */
+.markdown-content table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Estilos para imágenes */
+.markdown-content img {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+/* Estilos para blockquotes */
+.markdown-content blockquote {
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Estilos para separadores */
+.markdown-content hr {
+  height: 1px;
+  border: none;
+  background-color: #e5e7eb;
+}
+
+/* Estilos específicos para mensajes del bot */
+.message-bot .markdown-content h1,
+.message-bot .markdown-content h2,
+.message-bot .markdown-content h3 {
+  color: #111827;
+}
+
+/* Estilos específicos para mensajes del usuario */
+.message-user {
+  color: white;
+}
+
+/* Highlight.js theme override para bloques de código */
+.markdown-content .hljs {
+  background: #1f2937;
+  color: #e5e7eb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
 /* Estilos adicionales para mejorar la experiencia */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
